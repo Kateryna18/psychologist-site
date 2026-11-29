@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пошта довіри</title>
+  <meta name="description" content="Напишіть шкільному психологу: заповніть форму, і лист одразу відкриється у вашій пошті.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="trust">
+  <div id="site-header"></div>
+  <main id="main">
+    <div class="wrap page-hero">
+      <p class="kicker">Пошта довіри</p>
+      <h1>Напишіть, якщо важко почати з дверей</h1>
+      <p class="lead">Листи читаю в робочі дні, зазвичай наприкінці дня. Відповідаю наступного робочого дня на контакт із форми. Ця сторінка не замінює дзвінок у небезпеці.</p>
+    </div>
+    <section class="section">
+      <div class="wrap layout">
+        <div class="stack">
+          <div class="callout-urgent callout">
+            <h2>Спершу про небезпеку</h2>
+            <p>Якщо просто зараз б’ють, погрожують або є думки про смерть — не чекайте листа. 102, 103, для дітей 116 111, якщо дуже важко — 7333.</p>
+          </div>
+          <div class="article">
+            <h2>Що буде з вашими словами</h2>
+            <ul>
+              <li>Лист читаю я. Класному керівнику його не пересилаю.</li>
+              <li>Якщо в тексті є насильство або загроза життю, я зобов’язана діяти і залучити тих, хто захищає.</li>
+              <li>Щоб я могла відповісти, у формі потрібні ім’я і контакт. Кнопка відкриває лист у вашій пошті — його ще треба надіслати звідти.</li>
+            </ul>
+          </div>
+          <form id="trust-form" class="article form" novalidate>
+            <h2>Написати лист</h2>
+            <fieldset class="field">
+              <span>Хто пише</span>
+              <div class="choice">
+                <label><input type="radio" name="who" value="учень або учениця" checked> учень</label>
+                <label><input type="radio" name="who" value="батьки або опікуни"> батьки</label>
+                <label><input type="radio" name="who" value="педагог"> педагог</label>
+              </div>
+            </fieldset>
+            <label class="field">
+              <span>Ім’я</span>
+              <input id="sender-name" name="senderName" type="text" autocomplete="name" required placeholder="Як до вас звертатися">
+            </label>
+            <label class="field">
+              <span>Телефон або пошта для відповіді</span>
+              <input id="contact" name="contact" type="text" autocomplete="email" required placeholder="номер або адреса">
+            </label>
+            <label class="field">
+              <span>Тема</span>
+              <select name="topic" id="topic">
+                <option>навчання і тривога</option>
+                <option>стосунки</option>
+                <option>булінг</option>
+                <option>профорієнтація</option>
+                <option>запит від педагога</option>
+                <option>інше</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Що сталося</span>
+              <textarea name="message" id="message" required placeholder="Можна кількома реченнями, без ідеального формулювання."></textarea>
+            </label>
+            <p class="form-error" id="form-error" hidden></p>
+            <button class="btn btn-primary" type="submit">Надіслати</button>
+          </form>
+        </div>
+        <aside class="stack">
+          <div class="panel article">
+            <h2>Графік відповіді</h2>
+            <p data-bind="hoursSummary"></p>
+            <p>Електронна адреса для листа з відповіддю: <a data-bind="email" data-bind-href="email">пошта</a></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/profile.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
