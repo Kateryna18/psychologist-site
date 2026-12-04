@@ -8,7 +8,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="portfolio">
@@ -18,7 +18,7 @@
       <div class="folio-hero">
         <img src="photo.jpg" alt="Степанчук Катерина Русланівна">
         <div>
-          <p class="kicker">Досвід роботи · 2026/2027</p>
+          <p class="kicker">Досвід роботи · з 2018–2026</p>
           <h1>Портфоліо</h1>
           <p class="lead"><span>Степанчук Катерини Русланівни</span>Практичний психолог Коростенського міського ліцею №11 Житомирської області.</p>
         </div>
@@ -238,7 +238,7 @@
           <button type="button"><img src="images/practices/19.jpg" alt="Учні з плакатами «Мій клас»"></button>
           <button type="button"><img src="images/practices/20.jpg" alt="За столом з картками настрою"></button>
           <button type="button"><img src="images/practices/21.jpg" alt="Спільне фото після заняття"></button>
-          <button type="button"><img src="images/practices/22.jpg" alt="Заняття біля дошки «Людина — не товар»"></button>
+          <button type="button"><img src="images/practices/22.jpg" alt="Заняття біля дошки «Людина – не товар»"></button>
           <button type="button"><img src="images/practices/23.jpg" alt="Перегляд матеріалу на екрані"></button>
           <button type="button"><img src="images/practices/24.jpg" alt="Вправа з логічними блоками"></button>
           <button type="button"><img src="images/practices/25.jpg" alt="Учень пише за столом"></button>
@@ -335,11 +335,14 @@
 
       function metrics() {
         var width = viewport.clientWidth;
-        var gap = width < 700 ? 8 : 18;
-        var scale = width < 700 ? 0.42 : 0.5;
-        var pad = width < 700 ? 4 : 18;
+        var mobile = width <= 900;
+        var gap = mobile ? 0 : 18;
+        var scale = mobile ? 0 : 0.5;
+        var pad = mobile ? 0 : 18;
         var share = Number(root.getAttribute("data-share")) || 1;
-        var slideWidth = Math.floor((width - gap * 2 - pad * 2) / (1 + scale * 2) * share);
+        var slideWidth = mobile
+          ? width
+          : Math.floor((width - gap * 2 - pad * 2) / (1 + scale * 2) * share);
         return { width: width, gap: gap, scale: scale, slideWidth: slideWidth };
       }
 

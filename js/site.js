@@ -25,6 +25,11 @@
     if (typeof value === "string") el.textContent = value;
   });
 
+  document.querySelectorAll('[data-bind="hoursSummary"]').forEach((el) => {
+    const days = "понеділок|вівторок|середа|четвер|п’ятниця|субота|неділя";
+    el.innerHTML = el.textContent.replace(new RegExp(days, "gi"), (day) => `<span class="weekday">${day}</span>`);
+  });
+
   document.querySelectorAll("[data-bind-href]").forEach((el) => {
     const key = el.dataset.bindHref;
     let value = values[key];
@@ -49,7 +54,7 @@
     portfolio: "Портфоліо",
     trust: "Пошта довіри"
   };
-  document.title = page === "home" ? personName() : titles[page] + " — " + personName();
+  document.title = page === "home" ? personName() : titles[page] + " – " + personName();
 
   const header = document.getElementById("site-header");
   if (header) {
@@ -98,14 +103,23 @@
     const toggle = header.querySelector(".nav-toggle");
     const nav = header.querySelector(".nav");
     const mobileNav = window.matchMedia("(max-width: 900px)");
-    const syncNav = (open) => {
+    const syncNav = (open, immediate) => {
+      const burger = getComputedStyle(toggle).display !== "none";
+      if (open || !burger) nav.removeAttribute("inert");
       nav.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.textContent = open ? "Закрити" : "Меню";
-      const burger = getComputedStyle(toggle).display !== "none";
-      nav.toggleAttribute("inert", burger && !open);
+      if (!open && burger && immediate) nav.setAttribute("inert", "");
+      else if (!open && burger) {
+        const hide = (event) => {
+          if (event.target !== nav || nav.classList.contains("is-open")) return;
+          nav.setAttribute("inert", "");
+          nav.removeEventListener("transitionend", hide);
+        };
+        nav.addEventListener("transitionend", hide);
+      }
     };
-    syncNav(false);
+    syncNav(false, true);
     mobileNav.addEventListener("change", () => {
       if (!mobileNav.matches) syncNav(false);
       else syncNav(nav.classList.contains("is-open"));
@@ -134,9 +148,9 @@
           </div>
           <div class="footer-help">
             <p class="footer-label">Якщо потрібна допомога зараз</p>
-            <p>Небезпека — 102 або 103.</p>
-            <p>Дітям і молоді — 116 111.</p>
-            <p>Якщо дуже важко — 7333.</p>
+            <p>Небезпека – 102 або 103.</p>
+            <p>Дітям і молоді – 116 111.</p>
+            <p>Якщо дуже важко – 7333.</p>
           </div>
         </div>
         <div class="wrap footer-bottom">
@@ -227,8 +241,17 @@
     portrait.append(img);
   }
 
-  document.querySelectorAll(".myth").forEach((card) => {
-    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const myths = document.querySelectorAll(".myth");
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const prefersStill = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mythBoard = document.querySelector(".myths");
+  if (mythBoard && !prefersStill) {
+    mythBoard.classList.add("is-hinting");
+    const stopHint = () => mythBoard.classList.remove("is-hinting");
+    mythBoard.addEventListener("pointerenter", stopHint, { once: true });
+    mythBoard.addEventListener("focusin", stopHint, { once: true });
+  }
+  myths.forEach((card) => {
     card.tabIndex = 0;
     const flip = () => card.classList.toggle("is-flipped");
     card.addEventListener("keydown", (event) => {
@@ -266,7 +289,7 @@
       }
       if (message.length < 10) {
         error.hidden = false;
-        error.textContent = "Напишіть трохи докладніше — хоча б кілька слів, щоб було зрозуміло, з чим звернулися.";
+        error.textContent = "Напишіть трохи докладніше – хоча б кілька слів, щоб було зрозуміло, з чим звернулися.";
         form.message.focus();
         return;
       }
