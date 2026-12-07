@@ -350,21 +350,33 @@ body:has(.draft) .hero { min-height: calc(100svh - 11.4rem); }
   .myth-hint { display: flex; }
 }
 .myth { cursor: pointer; }
-.myth-inner { display: grid; height: 100%; }
+.myth-inner {
+  display: grid;
+  height: 100%;
+  position: relative;
+}
 .myth-face {
   grid-area: 1 / 1;
   border-radius: var(--radius);
   padding: 1.05rem 1.15rem 1.15rem;
   border: 1px solid transparent;
-  transition: opacity 0.4s ease, transform 0.45s ease;
+  transition: opacity 0.4s ease, transform 0.45s ease, visibility 0.4s ease;
 }
-.myth-front { background: var(--mist); border-color: rgba(110, 36, 52, 0.28); }
+.myth-front {
+  position: relative;
+  z-index: 1;
+  background: var(--mist);
+  border-color: rgba(110, 36, 52, 0.28);
+}
 .myth-front .kicker { color: var(--sage); }
 .myth-front h3 { color: var(--sage-deep); font-size: 1.12rem; margin-bottom: 0; }
 .myth-back {
+  z-index: 2;
   background: #e5f4ea;
   border-color: rgba(31, 106, 69, 0.4);
   opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
   transform: translateY(0.35rem);
 }
 .myth-back .kicker { color: #1d6b45; }
@@ -372,21 +384,27 @@ body:has(.draft) .hero { min-height: calc(100svh - 11.4rem); }
 .myth:focus-visible .myth-front,
 .myth.is-flipped .myth-front {
   opacity: 0;
+  visibility: hidden;
   transform: translateY(-0.3rem);
 }
 .myth:focus-visible .myth-back,
 .myth.is-flipped .myth-back {
   opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
   transform: none;
 }
 @media (hover: hover) and (pointer: fine) {
   .myths { padding-top: 0.85rem; }
   .myth:hover .myth-front {
     opacity: 0;
+    visibility: hidden;
     transform: translateY(-0.3rem);
   }
   .myth:hover .myth-back {
     opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
     transform: none;
   }
 }
@@ -2588,23 +2606,40 @@ body[data-page="mental"] .ask {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
-  .myth { cursor: auto; }
-  .myth-inner,
-  .myth.is-flipped .myth-inner { display: block; }
-  .myth-face,
-  .myth:hover .myth-front,
+  .myth-back {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: none;
+  }
   .myth:focus-visible .myth-front,
-  .myth.is-flipped .myth-front,
-  .myth-back,
-  .myth:hover .myth-back,
+  .myth.is-flipped .myth-front {
+    opacity: 0;
+    visibility: hidden;
+    transform: none;
+  }
   .myth:focus-visible .myth-back,
   .myth.is-flipped .myth-back {
     opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
     transform: none;
   }
-  .myth-back { margin-top: 0.7rem; }
   .myth-hint svg,
   .myths.is-hinting .myth { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .myth:hover .myth-front {
+    opacity: 0;
+    visibility: hidden;
+    transform: none;
+  }
+  .myth:hover .myth-back {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
 }
 
 @media print {

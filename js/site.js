@@ -242,7 +242,6 @@
   }
 
   const myths = document.querySelectorAll(".myth");
-  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const prefersStill = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const mythBoard = document.querySelector(".myths");
   if (mythBoard && !prefersStill) {
@@ -259,7 +258,7 @@
       event.preventDefault();
       flip();
     });
-    if (!canHover) card.addEventListener("click", flip);
+    card.addEventListener("click", flip);
   });
 
   const form = document.getElementById("trust-form");
